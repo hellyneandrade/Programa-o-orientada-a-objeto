@@ -1,0 +1,140 @@
+// Classe base
+class Pessoa {
+
+    private String nome;
+    private int idade;
+
+    // Construtor padrão
+    public Pessoa() {
+    }
+
+    // Construtor com parâmetros
+    public Pessoa(String nome, int idade) {
+        this.nome = nome;
+        this.idade = idade;
+    }
+
+    // Getters e Setters
+    public String getNome() {
+        return nome;
+    }
+
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
+
+    public int getIdade() {
+        return idade;
+    }
+
+    public void setIdade(int idade) {
+        this.idade = idade;
+    }
+
+    // Método sobrescrevível
+    public String toString() {
+        return "Nome: " + nome + ", Idade: " + idade;
+    }
+}
+
+
+// Classe Aluno (herança de Pessoa)
+class Aluno extends Pessoa {
+
+    private String matricula;
+    private String curso;
+
+    // Construtor padrão
+    public Aluno() {
+    }
+
+    // Construtor completo
+    public Aluno(String nome, int idade, String matricula, String curso) {
+        super(nome, idade);
+        this.matricula = matricula;
+        this.curso = curso;
+    }
+
+    // Getters e Setters
+    public String getMatricula() {
+        return matricula;
+    }
+
+    public void setMatricula(String matricula) {
+        this.matricula = matricula;
+    }
+
+    public String getCurso() {
+        return curso;
+    }
+
+    public void setCurso(String curso) {
+        this.curso = curso;
+    }
+
+    // Sobrescrita do método toString
+    @Override
+    public String toString() {
+        return "Aluno -> " + super.toString() +
+               ", Matrícula: " + matricula +
+               ", Curso: " + curso;
+    }
+}
+
+
+// Classe Professor (herança de Pessoa)
+class Professor extends Pessoa {
+
+    private String disciplina;
+    private double salario;
+
+    // Construtor padrão
+    public Professor() {
+    }
+
+    // Construtor completo
+    public Professor(String nome, int idade, String disciplina, double salario) {
+        super(nome, idade);
+        this.disciplina = disciplina;
+        this.salario = salario;
+    }
+
+    // Getters e Setters
+    public String getDisciplina() {
+        return disciplina;
+    }
+
+    public void setDisciplina(String disciplina) {
+        this.disciplina = disciplina;
+    }
+
+    public double getSalario() {
+        return salario;
+    }
+
+    public void setSalario(double salario) {
+        this.salario = salario;
+    }
+
+    // Sobrescrita do método toString
+    @Override
+    public String toString() {
+        return "Professor -> " + super.toString() +
+               ", Disciplina: " + disciplina +
+               ", Salário: " + salario;
+    }
+}
+
+
+// Classe principal para testar
+public class Main {
+
+    public static void main(String[] args) {
+
+        Aluno aluno = new Aluno("Carlos", 20, "2024001", "Computação");
+        Professor professor = new Professor("Marina", 40, "Programação", 5000);
+
+        System.out.println(aluno.toString());
+        System.out.println(professor.toString());
+    }
+}
